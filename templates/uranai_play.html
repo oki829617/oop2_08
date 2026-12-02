@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>占いアプリ - 結果</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='janken.css') }}">
+</head>
+<body>
+  <main>
+    <h1>占い結果</h1>
+    <p style="margin: 1rem 0; text-align: center;">
+      {{ name }} さん（{{ birthday }} 生まれ）の運勢は……
+    </p>
+    <h2 style="margin: 1.5rem 0; color: red;">{{ fortune }}</h2>
+    <button type="button" onclick="window.history.back(); return false;">戻る</button>
+  </main>
+</body>
+</html>

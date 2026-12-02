@@ -3,7 +3,7 @@ import random # ランダムデータ作成のためのライブラリ
 
 app = Flask(__name__)
 
-# 1. プロジェクトのトップ（じゃんけんアプリや、課題のアプリへのリンクを配置するだけ）
+# 1. プロジェクトのトップ
 @app.route('/')
 def index():
     return render_template('index.html')
@@ -84,6 +84,32 @@ def janken_play():
             cpu=cpu,
             is_win=is_win)
 
+
+# 4. 占いアプリの入力フォーム
+@app.route('/uranai')
+def uranai():
+    return render_template('uranai_form.html')
+
+
+# 5. 占いデータ送信先と占い結果表示画面
+@app.route('/uranai/play', methods=["POST"])
+def uranai_play():
+    name = request.form.get("name")
+    if not name:
+        name = "名無しさん"
+
+    birthday = request.form.get("birthday")
+    if not birthday:
+        birthday = "生年月日未入力"
+
+    # 仮の占い結果（後続の仕様に合わせて変更可能）
+    fortune = random.choice(["大吉", "中吉", "小吉", "吉", "末吉", "凶"])
+
+    return render_template('uranai_play.html',
+            name=name,
+            birthday=birthday,
+            fortune=fortune)
+
+
 if __name__ == '__main__':
-    # portは適宜書き換えてください
     app.run(host="0.0.0.0", port=8888, debug=True)
