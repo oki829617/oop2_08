@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>占いアプリ - 結果</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='uranai.css') }}">
+</head>
+<body>
+  <main class="uranai-card">
+    <header class="card-header">
+      <h1>✦ 占い結果 ✦</h1>
+    </header>
+    <div class="card-body">
+      <p class="user-profile">
+        <strong>{{ name }}</strong> さん（生年月日: {{ birthday }}）
+      </p>
+
+      {% if is_invalid %}
+      <div class="result-box is-error">
+        <span class="rank-badge">判定エラー（結果: {{ fortune_rank }}）</span>
+        <h2 class="result-title">{{ fortune_title }}</h2>
+        <p class="result-message">{{ fortune_message }}</p>
+      </div>
+      {% elif fortune_rank >= 4 %}
+      <div class="result-box is-high">
+        <span class="rank-badge">運勢ランク {{ fortune_rank }} / 5</span>
+        <h2 class="result-title">{{ fortune_title }}</h2>
+        <p class="result-message">{{ fortune_message }}</p>
+      </div>
+      {% else %}
+      <div class="result-box">
+        <span class="rank-badge">運勢ランク {{ fortune_rank }} / 5</span>
+        <h2 class="result-title">{{ fortune_title }}</h2>
+        <p class="result-message">{{ fortune_message }}</p>
+      </div>
+      {% endif %}
+
+      <button type="button" class="btn-secondary" onclick="window.history.back(); return false;">もう一度占う</button>
+    </div>
+  </main>
+</body>
+</html>

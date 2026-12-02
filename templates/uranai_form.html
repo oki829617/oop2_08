@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>占いアプリ</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='uranai.css') }}">
+</head>
+<body>
+  <main class="uranai-card">
+    <header class="card-header">
+      <h1>✦ 今日の運勢占い ✦</h1>
+      <p>名前と生年月日からあなたの今日の運勢を導きます</p>
+    </header>
+    <div class="card-body">
+      <form action="/uranai/play" method="POST">
+        <div class="form-group">
+          <label for="your_name">お名前</label>
+          <input type="text" id="your_name" name="name" placeholder="例：山田 太郎">
+        </div>
+        <div class="form-group">
+          <label for="your_birthday">生年月日</label>
+          <input type="date" id="your_birthday" name="birthday">
+        </div>
+        <button type="submit" class="btn-primary">占う</button>
+      </form>
+    </div>
+  </main>
+</body>
+</html>
