@@ -1,9 +1,10 @@
-from flask import Flask, request, render_template
+from flask import Flask, request, render_template, redirect, url_for
+from datetime import datetime
 import random # ランダムデータ作成のためのライブラリ
 
 app = Flask(__name__)
 
-# 1. プロジェクトのトップ
+# 1. プロジェクトのトップ（じゃんけんアプリや、課題のアプリへのリンクを配置するだけ）
 @app.route('/')
 def index():
     return render_template('index.html')
@@ -95,21 +96,48 @@ def uranai():
 @app.route('/uranai/play', methods=["POST"])
 def uranai_play():
     name = request.form.get("name")
-    if not name:
-        name = "名無しさん"
-
     birthday = request.form.get("birthday")
-    if not birthday:
-        birthday = "生年月日未入力"
 
-    # 仮の占い結果（後続の仕様に合わせて変更可能）
-    fortune = random.choice(["大吉", "中吉", "小吉", "吉", "末吉", "凶"])
+    # 名前または生年月日が未入力の場合は入力フォームに戻す
+    if not name or not birthday:
+        return redirect(url_for('uranai'))
+
+    # 1. 現在日付をyyyyMMdd形式で数値化
+    today_num = int(datetime.now().strftime("%Y%m%d"))
+
+    # 2. 生年月日（YYYY-MM-DD）をyyyyMMdd形式で数値化
+    birthday_num = int(birthday.replace("-", ""))
+
+    # 3. 現在日付から生年月日を減算し、結果の絶対値を算出
+    diff_abs = abs(today_num - birthday_num)
+
+    # 4. 減算結果の絶対値と名前の文字数を掛け算
+    calc_value = diff_abs * len(name)
+
+    # 5. 掛け算結果を5で割った余りをインデックスとしてリストから要素を取得
+    fortune_list = [5, 1, 3, 2, 4]
+    index = calc_value % 5
+    fortune_rank = fortune_list[index]
+
+    # 6. 1〜5の5段階に対応するタイトルとメッセージ
+    fortune_data = {
+        5: ("運勢レベル 5（大吉）", "何をやってもうまくいく最高の1日です！新しいことに挑戦してみましょう。"),
+        4: ("運勢レベル 4（中吉）", "とても良い運気です。周りの人との会話に幸運のヒントが隠れています。"),
+        3: ("運勢レベル 3（吉）", "穏やかで安定した1日になりそう。焦らずマイペースに過ごすのが吉です。"),
+        2: ("運勢レベル 2（小吉）", "ちょっとしたうっかりミスに注意。確認をいつもより丁寧に行いましょう。"),
+        1: ("運勢レベル 1（凶）", "無理は禁物の日です。今日はゆっくり休んでエネルギーを充電しましょう。")
+    }
+
+    fortune_title, fortune_message = fortune_data[fortune_rank]
 
     return render_template('uranai_play.html',
             name=name,
             birthday=birthday,
-            fortune=fortune)
+            fortune_rank=fortune_rank,
+            fortune_title=fortune_title,
+            fortune_message=fortune_message)
 
 
 if __name__ == '__main__':
+    # portは適宜書き換えてください
     app.run(host="0.0.0.0", port=8888, debug=True)

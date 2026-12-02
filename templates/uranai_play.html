@@ -7,12 +7,17 @@
   <link rel="stylesheet" href="{{ url_for('static', filename='janken.css') }}">
 </head>
 <body>
-  <main>
+  <main style="max-width: 650px;">
     <h1>占い結果</h1>
     <p style="margin: 1rem 0; text-align: center;">
-      {{ name }} さん（{{ birthday }} 生まれ）の運勢は……
+      {{ name }} さん（{{ birthday }} 生まれ）の今日の運勢は……
     </p>
-    <h2 style="margin: 1.5rem 0; color: red;">{{ fortune }}</h2>
+    <h2 style="margin: 1rem 0; color: {% if fortune_rank >= 4 %}red{% else %}#232323{% endif %};">
+      {{ fortune_title }}
+    </h2>
+    <p style="margin: 1.5rem 0; line-height: 1.6; text-align: center;">
+      {{ fortune_message }}
+    </p>
     <button type="button" onclick="window.history.back(); return false;">戻る</button>
   </main>
 </body>
